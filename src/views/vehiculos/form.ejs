@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title><%= vehiculo ? 'Editar vehículo' : 'Nuevo vehículo' %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <h1><%= vehiculo ? 'Editar vehículo' : 'Nuevo vehículo' %></h1>
+    <a class="btn" href="/vehiculos">Volver</a>
+  </header>
+
+  <main class="container">
+    <form method="POST" action="<%= accion %>" class="form">
+      <label>Nombre
+        <input type="text" name="nombre" value="<%= vehiculo ? vehiculo.nombre : '' %>">
+      </label>
+      <label>Marca
+        <input type="text" name="marca" value="<%= vehiculo ? vehiculo.marca : '' %>">
+      </label>
+      <label>Color
+        <input type="text" name="color" value="<%= vehiculo ? vehiculo.color : '' %>">
+      </label>
+      <label>Año
+        <input type="text" name="anio" value="<%= vehiculo ? vehiculo.anio : '' %>">
+      </label>
+      <label>Precio
+        <input type="text" name="precio" value="<%= vehiculo ? vehiculo.precio : '' %>">
+      </label>
+      <label>Patente
+        <input type="text" name="patente" value="<%= vehiculo ? vehiculo.patente : '' %>">
+      </label>
+      <button type="submit" class="btn btn-primary">Guardar</button>
+    </form>
+  </main>
+</body>
+</html>
