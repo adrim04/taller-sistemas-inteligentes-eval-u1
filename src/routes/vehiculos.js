@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const Vehiculos = require('../data/vehiculos');
+const Ventas = require('../data/ventas');
 
 function validarDatos(body) {
   const errores = [];
@@ -8,13 +9,14 @@ function validarDatos(body) {
   const marca = (body.marca || '').trim();
   const color = (body.color || '').trim();
   const patente = (body.patente || '').trim();
-  const precio = Number(body.precio);
+  const precioTexto = (body.precio || '').trim();
+  const precio = Number(precioTexto);
   const anio = Number(body.anio);
 
   if (!nombre) errores.push('El nombre es obligatorio.');
   if (!marca) errores.push('La marca es obligatoria.');
   if (!patente) errores.push('La patente es obligatoria.');
-  if (Number.isNaN(precio) || precio < 0) errores.push('El precio debe ser un número válido mayor o igual a 0.');
+  if (!precioTexto || !Number.isFinite(precio) || precio < 0) errores.push('El precio debe ser un número válido mayor o igual a 0.');
   if (Number.isNaN(anio) || anio < 1900 || anio > 2100) errores.push('El año debe ser un número válido.');
 
   return { errores, datos: { nombre, marca, color, precio, anio, patente } };
@@ -72,6 +74,10 @@ router.delete('/:id', (req, res) => {
   const existente = Vehiculos.getById(req.params.id);
   if (!existente) {
     return res.status(404).send('Vehículo no encontrado.');
+  }
+  const tieneVentas = Ventas.getAll().some(venta => venta.vehiculoId === existente.id);
+  if (tieneVentas) {
+    return res.status(409).send('No se puede eliminar el vehículo porque tiene ventas asociadas.');
   }
   Vehiculos.remove(req.params.id);
   res.redirect('/vehiculos');

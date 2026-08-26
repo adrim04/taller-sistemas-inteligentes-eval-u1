@@ -8,7 +8,7 @@ function getAll() {
   return vehiculos;
 }
 
-let nextId = vehiculos.length + 1;
+let nextId = vehiculos.reduce((maxId, vehiculo) => Math.max(maxId, vehiculo.id), 0) + 1;
 
 function getById(id) {
   return vehiculos.find(v => v.id === Number(id));
