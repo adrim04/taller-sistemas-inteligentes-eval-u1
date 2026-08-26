@@ -73,3 +73,12 @@ header h1 {
   border: 1px solid #d9dfe3;
   border-radius: 4px;
 }
+
+.errores {
+  background-color: #fdecea;
+  color: #b3261e;
+  border: 1px solid #f5c6c2;
+  border-radius: 6px;
+  padding: 0.75rem 1.25rem;
+  max-width: 400px;
+}

@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><%= vehiculo ? 'Editar vehículo' : 'Nuevo vehículo' %></title>
   <link rel="stylesheet" href="/css/style.css">
 </head>
@@ -12,6 +13,11 @@
   </header>
 
   <main class="container">
+    <% if (errores && errores.length) { %>
+      <ul class="errores">
+        <% errores.forEach(e => { %><li><%= e %></li><% }) %>
+      </ul>
+    <% } %>
     <form method="POST" action="<%= accion %>" class="form">
       <label>Nombre
         <input type="text" name="nombre" value="<%= vehiculo ? vehiculo.nombre : '' %>">

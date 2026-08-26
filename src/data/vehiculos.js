@@ -8,24 +8,27 @@ function getAll() {
   return vehiculos;
 }
 
+let nextId = vehiculos.length + 1;
+
 function getById(id) {
-  return vehiculos.find(v => v.id == id);
+  return vehiculos.find(v => v.id === Number(id));
 }
 
 function add(vehiculo) {
-  const nuevo = { id: vehiculos.length + 1, ...vehiculo };
+  const nuevo = { id: nextId++, ...vehiculo };
   vehiculos.push(nuevo);
   return nuevo;
 }
 
 function update(id, datos) {
   const v = getById(id);
+  if (!v) return null;
   Object.assign(v, datos);
   return v;
 }
 
 function remove(id) {
-  vehiculos = vehiculos.filter(v => v.id != id);
+  vehiculos = vehiculos.filter(v => v.id !== Number(id));
 }
 
 module.exports = { getAll, getById, add, update, remove };
