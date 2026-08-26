@@ -1,0 +1,22 @@
+{
+  "name": "taller-sistemas-inteligentes-eval-u1",
+  "version": "1.0.0",
+  "description": "Evaluacion Unidad 1 - Taller de Sistemas Inteligentes. Sistema de gestion de vehiculos y ventas (ABM en memoria).",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "node --watch src/app.js"
+  },
+  "keywords": [
+    "taller-sistemas-inteligentes",
+    "abm",
+    "express"
+  ],
+  "author": "adrim04",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2",
+    "ejs": "^3.1.10",
+    "method-override": "^3.0.0"
+  }
+}
