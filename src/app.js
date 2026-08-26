@@ -16,6 +16,7 @@ app.get('/', (req, res) => {
 });
 
 app.use('/vehiculos', require('./routes/vehiculos'));
+app.use('/ventas', require('./routes/ventas'));
 
 app.listen(PORT, () => {
   console.log(`Servidor corriendo en http://localhost:${PORT}`);

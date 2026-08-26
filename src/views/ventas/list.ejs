@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ventas</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Ventas</h1>
+    <a class="btn" href="/">Inicio</a>
+  </header>
+
+  <main class="container">
+    <a class="btn btn-primary" href="/ventas/nuevo">+ Nueva venta</a>
+
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th>Cliente</th><th>Fecha</th><th>Vehículo</th><th>Precio de venta</th><th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% ventas.forEach(venta => { %>
+        <% const vehiculo = vehiculos.find(actual => actual.id === venta.vehiculoId); %>
+        <tr>
+          <td><%= venta.cliente %></td>
+          <td><%= venta.fecha %></td>
+          <td><%= vehiculo ? `${vehiculo.nombre} - ${vehiculo.marca} (ID: ${vehiculo.id})` : `ID: ${venta.vehiculoId}` %></td>
+          <td><%= venta.precioVenta %></td>
+          <td>
+            <a href="/ventas/<%= venta.id %>/editar">Editar</a>
+            <form action="/ventas/<%= venta.id %>?_method=DELETE" method="POST" style="display:inline"
+                  onsubmit="return confirm('¿Seguro que querés eliminar esta venta?');">
+              <button type="submit">Eliminar</button>
+            </form>
+          </td>
+        </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

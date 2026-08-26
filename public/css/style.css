@@ -68,7 +68,7 @@ header h1 {
   gap: 0.25rem;
 }
 
-.form input {
+.form input, .form select {
   padding: 0.5rem;
   border: 1px solid #d9dfe3;
   border-radius: 4px;
